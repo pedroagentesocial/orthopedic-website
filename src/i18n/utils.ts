@@ -52,8 +52,23 @@ export function useTranslations(lang: Lang) {
  */
 export function localizePath(path: string, targetLang: Lang): string {
   const cleanPath = path.replace(/^\/(en|es)(?=\/|$)/, '') || '/';
-  if (targetLang === defaultLang) return cleanPath;
-  return `/${targetLang}${cleanPath === '/' ? '' : cleanPath}`;
+  if (targetLang === defaultLang) return conDiagonal(cleanPath);
+  return conDiagonal(`/${targetLang}${cleanPath === '/' ? '' : cleanPath}`);
+}
+
+/**
+ * Las páginas viven en la URL con diagonal final (es la canónica y la del sitemap;
+ * Vercel redirige la otra). Los enlaces internos apuntan directo ahí para no
+ * pasar por la redirección. Respeta #ancla y ?query, y no toca archivos.
+ * '/services' => '/services/'  ·  '/es#faq' => '/es/#faq'  ·  '/favicon.png' igual
+ */
+export function conDiagonal(href: string): string {
+  if (!href.startsWith('/')) return href;
+  const corte = href.search(/[?#]/);
+  const ruta = corte < 0 ? href : href.slice(0, corte);
+  const resto = corte < 0 ? '' : href.slice(corte);
+  if (ruta.endsWith('/') || /\.[a-z0-9]+$/i.test(ruta)) return href;
+  return `${ruta}/${resto}`;
 }
 
 /**
