@@ -9,6 +9,7 @@
       "source": "/es/location/",
       "destination": "/es/contact/",
       "permanent": true
-    }
+    },
+    { "source": "/:ruta((?!api/|_actions/|_server-islands/|_astro/|_vercel/|_image|\\.well-known/)(?:[^/]+/)*[^/.]+)", "destination": "/:ruta/", "permanent": true }
   ]
 }
