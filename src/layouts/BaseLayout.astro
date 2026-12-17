@@ -80,11 +80,15 @@ const breadcrumbJsonLd = migasDePan({
     <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content={t('meta.locale')} />
-    {ogImage && <meta property="og:image" content={ogImage} />}
+    <!-- Imagen al compartir: la de la página o, si no trae, la general (1200x630). -->
+    <meta property="og:image" content={new URL(ogImage || '/og-image.jpg', Astro.site ?? Astro.url).href} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={pageDescription} />
+    <meta name="twitter:image" content={new URL(ogImage || '/og-image.jpg', Astro.site ?? Astro.url).href} />
 
     <meta name="theme-color" content="#FCFDFD" />
     <meta name="color-scheme" content="light" />
