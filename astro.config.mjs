@@ -53,7 +53,7 @@ export default defineConfig({
   integrations: [
     react(),
     sitemap({
-      filter: (page) => !page.includes('/components-lab') && !page.includes('/api/'),
+      filter: (page) => !page.includes('/components-lab') && !page.includes('/holidays') && !page.includes('/api/'),
       i18n: { defaultLocale: 'en', locales: { en: 'en-US', es: 'es-US' } },
     }),
   ],

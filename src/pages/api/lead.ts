@@ -31,10 +31,17 @@ const schema = z.object({
   reason: z.string().trim().max(40).optional(),
   message: z.string().trim().max(2000).optional(),
   consent: z.literal(true),
+  // Solo los manda la landing de fiestas (/holidays).
+  campaign: z.enum(['holiday-opi']).optional(),
+  smsConsent: z.boolean().optional(),
   language: z.enum(['en', 'es']).default('en'),
   // Honeypot — real users never see or fill this.
   company: z.string().optional(),
 });
+
+/** Promos de la landing de fiestas: viajan con el lead para que recepción sepa qué precio aplicar. */
+const HOLIDAY_OFFER =
+  'Promo de fiestas (válida hasta el 8 de enero de 2027): PRP $600, exosomas $1,500, células madre $2,900.';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
@@ -68,11 +75,12 @@ export const POST: APIRoute = async ({ request }) => {
     last_name: parts.slice(1).join(' '),
     email: data.email ?? '',
     phone: data.phone,
-    reason: data.reason ?? '',
-    message: data.message ?? '',
+    reason: data.campaign ? 'Promo de fiestas' : (data.reason ?? ''),
+    message: data.campaign ? HOLIDAY_OFFER : (data.message ?? ''),
     consent: data.consent,
     language: data.language,
-    source: 'orthopedicpi.com — contact form',
+    source: data.campaign ? 'orthopedicpi.com — landing de fiestas' : 'orthopedicpi.com — contact form',
+    ...(data.campaign && { campaign: data.campaign, sms_marketing_consent: data.smsConsent === true }),
     submitted_at: new Date().toISOString(),
   };
 

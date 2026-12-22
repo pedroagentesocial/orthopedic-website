@@ -1,0 +1,54 @@
+---
+/**
+ * Landing de fiestas (promos y registro). Página de campaña sin menú ni pie del
+ * sitio y fuera de los buscadores. El contenido vive en src/holidays: un HTML
+ * por idioma, sus estilos y su script. El registro va a /api/lead.
+ */
+import Ga4 from './Ga4.astro';
+import es from '../holidays/es.html?raw';
+import en from '../holidays/en.html?raw';
+import css from '../holidays/page.css?raw';
+import js from '../holidays/page.js?raw';
+
+interface Props { lang: 'es' | 'en' }
+const { lang } = Astro.props;
+const meta = {
+  es: { title: 'Precios de fiestas | Orthopedic PI', description: 'Opciones regenerativas con evaluación médica en Sandy, Utah: PRP, exosomas y células madre a precio de fiestas. Regístrate hasta el 8 de enero.' },
+  en: { title: 'Holiday prices | Orthopedic PI', description: 'Regenerative options with a medical evaluation in Sandy, Utah: PRP, exosomes and stem cells at holiday prices. Sign up by January 8.' },
+}[lang];
+const site = 'https://www.orthopedicpi.com';
+const link = { es: site + '/es/holidays/', en: site + '/holidays/' };
+const image = site + '/holidays-media/opi-foto.jpg';
+const html = (lang === 'es' ? es : en);
+---
+
+<!doctype html>
+<html lang={lang === 'es' ? 'es-US' : 'en-US'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href={link[lang]} />
+    <link rel="alternate" hreflang="es-US" href={link.es} />
+    <link rel="alternate" hreflang="en-US" href={link.en} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Orthopedic PI" />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={link[lang]} />
+    <meta property="og:image" content={image} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_US' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#062056" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <style is:inline set:html={css} />
+    <Ga4 />
+  </head>
+  <body>
+    <Fragment set:html={html} />
+    <script is:inline set:html={js} />
+  </body>
+</html>
