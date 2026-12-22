@@ -1102,3 +1102,5 @@ input{font:inherit}
 body{margin:0;background:#fff}
 [data-captcha]{min-height:4.75rem}
 @media (min-width:960px){.visit dd a[href^="mailto:"]{white-space:nowrap;font-size:.9375rem}}
+
+@media (max-width:479px){.promos .price{flex-direction:column;gap:.25rem}}

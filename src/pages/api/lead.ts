@@ -42,7 +42,7 @@ const schema = z.object({
 
 /** Promos de la landing de fiestas: viajan con el lead para que recepción sepa qué precio aplicar. */
 const HOLIDAY_OFFER =
-  'Promo de fiestas (válida hasta el 8 de enero de 2027): PRP $600, exosomas $1,500, células madre $2,900.';
+  'Promo de fiestas (válida hasta el 8 de enero de 2027): PRP $600 y exosomas $1,500.';
 
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), {
