@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
 import { z } from 'zod';
+import { sendHolidayLead } from '../../lib/holiday-webhook';
 
 // On-demand (serverless) — never prerendered, so the CRM webhook and all
 // validation stay on the server and never reach the browser bundle.
@@ -66,6 +67,19 @@ export const POST: APIRoute = async ({ request }) => {
   // Honeypot tripped: pretend success so bots don't learn, but drop the lead.
   if (data.company && data.company.trim() !== '') {
     return json({ ok: true });
+  }
+
+  if (data.campaign) {
+    const sent = await sendHolidayLead({
+      name: data.name,
+      phone: data.phone,
+      message: HOLIDAY_OFFER,
+      campaign: data.campaign,
+      source: 'orthopedicpi.com — landing de fiestas',
+      language: data.language,
+      smsConsent: data.smsConsent === true,
+    });
+    if (sent) return json({ ok: true });
   }
 
   const parts = data.name.trim().split(/\s+/);
