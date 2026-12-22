@@ -1,6 +1,7 @@
 ---
 import { Menu, X, ArrowUpRight } from 'lucide-react';
 import { getLangFromUrl, useTranslations, localizePath, getAlternateLang, languages } from '../../i18n/utils';
+import { TELEFONO, TELEFONO_HREF } from '../../lib/contacto';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -69,6 +70,12 @@ const navItems = [
     </nav>
 
     <footer class="mm-sheet__footer">
+      <a
+        href={TELEFONO_HREF}
+        class="inline-flex items-center justify-center gap-2 whitespace-nowrap px-4 py-3 rounded-(--radius-md) border border-(--color-border-strong) text-(--color-ink) font-medium hover:border-(--color-ink)"
+      >
+        {t('actions.call')} {TELEFONO}
+      </a>
       <a
         href={alternatePath}
         hreflang={alternateLang}

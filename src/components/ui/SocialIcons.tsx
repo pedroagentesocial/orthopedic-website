@@ -1,4 +1,5 @@
 import { cn } from '../../lib/cn';
+import { REDES } from '../../lib/contacto';
 
 interface SocialLink {
   href: string;
@@ -65,8 +66,8 @@ function TikTokIcon({ className = iconClass }: { className?: string }) {
  * a bare facebook.com, which is what these placeholders used to do.
  */
 const DEFAULT_LINKS: SocialLink[] = [
-  { href: '', label: 'Facebook', Icon: FacebookIcon },
-  { href: '', label: 'Instagram', Icon: InstagramIcon },
+  { href: REDES.facebook, label: 'Facebook', Icon: FacebookIcon },
+  { href: REDES.instagram, label: 'Instagram', Icon: InstagramIcon },
   { href: '', label: 'TikTok', Icon: TikTokIcon },
   { href: '', label: 'YouTube', Icon: YouTubeIcon },
   { href: '', label: 'LinkedIn', Icon: LinkedInIcon },
