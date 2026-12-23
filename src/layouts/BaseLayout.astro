@@ -9,6 +9,7 @@ import BackToTop from '../components/ui/BackToTop.astro';
 import Toaster from '../components/ui/Toaster.tsx';
 import { tituloSeo, descripcionSeo } from '../lib/seo-text';
 import { migasDePan } from '../lib/migas';
+import { REDES, TELEFONO_E164 } from '../lib/contacto';
 
 interface Props {
   title?: string;
@@ -28,9 +29,7 @@ const siteName = t('meta.siteName');
 const defaultDescription = t('meta.siteDescription');
 // Sin title (la portada) el título era solo "Orthopedic PI": se agrega el servicio.
 const pageTitle = title ? `${title} — ${siteName}` : `${t('meta.homeTitle')} — ${siteName}`;
-// JSON-LD de la organización. Sin dirección ni teléfono a propósito: los que hay
-// en el sitio (1234 Wasatch Blvd, 801-555-0100) son de relleno y no deben ir a
-// Google. Agregarlos cuando estén los datos reales.
+// JSON-LD de la organización. Sin dirección todavía: agregarla cuando Pedro la confirme.
 const orgJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'MedicalOrganization',
@@ -39,6 +38,8 @@ const orgJsonLd = {
   url: new URL('/', Astro.site).toString(),
   logo: new URL('/favicon.png', Astro.site).toString(),
   description: defaultDescription,
+  telephone: TELEFONO_E164,
+  sameAs: Object.values(REDES),
 };
 const pageDescription = description ?? defaultDescription;
 const canonicalUrl = new URL(Astro.url.pathname, Astro.site).toString();

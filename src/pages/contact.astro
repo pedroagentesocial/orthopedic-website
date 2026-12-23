@@ -1,11 +1,12 @@
 ---
-import { Phone, Clock } from 'lucide-react';
+import { Phone } from 'lucide-react';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/sections/PageHero.astro';
 import CalendarEmbed from '../components/sections/CalendarEmbed.astro';
 import LeadFormSection from '../components/sections/LeadFormSection.astro';
 import CTAStrip from '../components/sections/CTAStrip.astro';
 import { useTranslations } from '../i18n/utils';
+import { TELEFONO, TELEFONO_HREF } from '../lib/contacto';
 
 const lang = 'en' as const;
 const t = useTranslations(lang);
@@ -18,7 +19,18 @@ const t = useTranslations(lang);
     subtitle={t('pages.contact.subtitle')}
   />
 
-  {/* La sección "Llámanos" mostraba un teléfono de relleno: fuera hasta tener el número real. */}
+  <section class="container-page py-12">
+    <div class="flex flex-col gap-6 rounded-(--radius-md) border border-(--color-border) bg-(--color-surface-elevated) p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+      <div>
+        <h2 class="text-base font-medium text-(--color-ink-muted)">{t('pages.contact.callTitle')}</h2>
+        <a href={TELEFONO_HREF} class="mt-1 inline-block whitespace-nowrap text-3xl font-semibold text-(--color-ink) underline-offset-4 hover:underline">{TELEFONO}</a>
+      </div>
+      <a href={TELEFONO_HREF} class="inline-flex min-h-11 items-center justify-center gap-2 rounded-(--radius-md) bg-(--color-accent) px-5 py-3 font-medium text-(--color-ink-inverse) hover:bg-(--color-accent-hover)">
+        <Phone size={18} strokeWidth={1.75} aria-hidden="true" />
+        {t('pages.contact.callCta')}
+      </a>
+    </div>
+  </section>
 
   <CalendarEmbed
     title={t('pages.contact.calendarTitle')}

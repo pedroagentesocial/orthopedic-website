@@ -1,6 +1,7 @@
 ---
 import { getLangFromUrl, useTranslations, localizePath } from '../../i18n/utils';
 import SocialIcons from '../ui/SocialIcons.tsx';
+import { TELEFONO, TELEFONO_HREF } from '../../lib/contacto';
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -53,7 +54,8 @@ const legalItems = [
       ))}
     </nav>
 
-    <div class="md:flex md:justify-end">
+    <div class="flex flex-col gap-4 md:items-end">
+      <a href={TELEFONO_HREF} class="inline-flex min-h-11 items-center whitespace-nowrap text-lg font-semibold text-(--color-ink) underline-offset-4 hover:underline">{TELEFONO}</a>
       <SocialIcons client:visible />
     </div>
   </div>
