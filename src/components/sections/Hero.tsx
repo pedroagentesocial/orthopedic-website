@@ -15,6 +15,8 @@ export interface HeroSlide {
   posterImage: string;
   /** Optional looping background video. Falls back to poster if empty. */
   videoUrl?: string;
+  /** Recorte vertical y ligero para celular. */
+  videoUrlMobile?: string;
 }
 
 interface HeroProps {
@@ -123,6 +125,13 @@ export default function Hero({ slides, scrollHint, prevLabel, nextLabel, goToLab
                 poster={s.posterImage}
                 aria-hidden="true"
               >
+                {s.videoUrlMobile && (
+                  <source
+                    src={s.videoUrlMobile}
+                    type="video/mp4"
+                    media="(max-width: 767px) and (orientation: portrait)"
+                  />
+                )}
                 <source src={s.videoUrl} type="video/mp4" />
               </video>
             ) : (
