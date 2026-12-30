@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { z } from 'zod';
 import { sendHolidayLead } from '../../lib/holiday-webhook';
+import { esRobot, esNombreDeRelleno } from '../../lib/antispam';
 
 // On-demand (serverless) — never prerendered, so the CRM webhook and all
 // validation stay on the server and never reach the browser bundle.
@@ -66,6 +67,18 @@ export const POST: APIRoute = async ({ request }) => {
 
   // Honeypot tripped: pretend success so bots don't learn, but drop the lead.
   if (data.company && data.company.trim() !== '') {
+    return json({ ok: true });
+  }
+
+  // Robots: nombre de relleno ("dolor", "perspiciatis"...) o BotID. Igual que el
+  // honeypot, se responde éxito y no se manda nada (ver src/lib/antispam.ts).
+  const motivo = esNombreDeRelleno(data.name)
+    ? 'nombre de relleno'
+    : (await esRobot(request))
+      ? 'BotID'
+      : null;
+  if (motivo) {
+    console.warn(`[lead] Descartado (${motivo})`);
     return json({ ok: true });
   }
 

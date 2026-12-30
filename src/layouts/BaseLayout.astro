@@ -137,5 +137,11 @@ const breadcrumbJsonLd = migasDePan({
       document.addEventListener('astro:after-swap', startLenis);
       document.addEventListener('astro:before-swap', () => lenis?.destroy());
     </script>
+    {/* Reto invisible anti-robots (Vercel BotID) para el formulario de contacto.
+        El servidor lo comprueba en /api/lead: ver src/lib/antispam.ts. */}
+    <script>
+      import { initBotId } from 'botid/client/core';
+      initBotId({ protect: [{ path: '/api/lead*', method: 'POST' }] });
+    </script>
   </body>
 </html>
