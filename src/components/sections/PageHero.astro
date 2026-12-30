@@ -20,7 +20,7 @@ const { eyebrow, title, subtitle, image, imageAlt = '' } = Astro.props;
           <span class="inline-block w-8 h-px bg-(--color-accent) align-middle mr-2"></span>
           {eyebrow}
         </p>
-        <h1 class="fade-in-up mt-6" style="animation-delay: 100ms">{title}</h1>
+        <h1 class="fade-in-up mt-6 max-[359px]:text-[2.3rem]" style="animation-delay: 100ms">{title}</h1>
         {subtitle && (
           <p class="fade-in-up mt-8 text-xl text-(--color-ink-muted) leading-relaxed" style="animation-delay: 200ms">
             {subtitle}
@@ -46,7 +46,7 @@ const { eyebrow, title, subtitle, image, imageAlt = '' } = Astro.props;
         <span class="inline-block w-8 h-px bg-(--color-accent) align-middle mr-2"></span>
         {eyebrow}
       </p>
-      <h1 class="fade-in-up mt-6" style="animation-delay: 100ms">{title}</h1>
+      <h1 class="fade-in-up mt-6 max-[359px]:text-[2.3rem]" style="animation-delay: 100ms">{title}</h1>
       {subtitle && (
         <p class="fade-in-up mt-8 text-xl text-(--color-ink-muted) max-w-2xl leading-relaxed" style="animation-delay: 200ms">
           {subtitle}
