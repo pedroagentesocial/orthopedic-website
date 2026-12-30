@@ -25,7 +25,7 @@ const t = useTranslations(lang);
         <h2 class="text-base font-medium text-(--color-ink-muted)">{t('pages.contact.callTitle')}</h2>
         <a href={TELEFONO_HREF} class="mt-1 inline-block whitespace-nowrap text-3xl font-semibold text-(--color-ink) underline-offset-4 hover:underline">{TELEFONO}</a>
       </div>
-      <a href={TELEFONO_HREF} class="inline-flex min-h-11 items-center justify-center gap-2 rounded-(--radius-md) bg-(--color-accent) px-5 py-3 font-medium text-(--color-ink-inverse) hover:bg-(--color-accent-hover)">
+      <a href={TELEFONO_HREF} class="inline-flex min-h-11 items-center justify-center gap-2 rounded-(--radius-md) bg-(--color-accent-hover) px-5 py-3 font-medium text-(--color-ink-inverse) hover:bg-(--color-accent-pressed)">
         <Phone size={18} strokeWidth={1.75} aria-hidden="true" />
         {t('pages.contact.callCta')}
       </a>

@@ -62,7 +62,7 @@ const totalConditions = groups.reduce((sum, g) => sum + g.items.length, 0);
           <p class="mt-3 text-(--color-ink-muted) leading-relaxed">
             {t(`pages.conditions.featured.items.${f.key}.description`)}
           </p>
-          <span class="mt-5 inline-flex items-center gap-2 text-sm font-medium text-(--color-accent) group-hover:gap-3 transition-all duration-300 ease-(--ease-out-expo)">
+          <span class="mt-5 inline-flex items-center gap-2 text-sm font-medium text-(--color-accent-hover) group-hover:gap-3 transition-all duration-300 ease-(--ease-out-expo)">
             {t('pages.conditions.featured.viewSpecialists')}
             <ArrowUpRight size={16} strokeWidth={1.75} />
           </span>
@@ -107,7 +107,7 @@ const totalConditions = groups.reduce((sum, g) => sum + g.items.length, 0);
               </p>
               <a
                 href={localizePath(`/services/${group.specialty}`, lang)}
-                class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-(--color-accent) hover:gap-3 transition-all duration-300 ease-(--ease-out-expo)"
+                class="mt-6 inline-flex items-center gap-2 text-sm font-medium text-(--color-accent-hover) hover:gap-3 transition-all duration-300 ease-(--ease-out-expo)"
               >
                 {t('pages.conditions.all.viewSpecialty')}
                 <ArrowUpRight size={14} strokeWidth={1.75} />
@@ -131,7 +131,7 @@ const totalConditions = groups.reduce((sum, g) => sum + g.items.length, 0);
     <div class="reveal-up mt-24 p-8 md:p-14 rounded-(--radius-2xl) bg-(--color-surface-sunken) border border-(--color-border)">
       <div class="grid gap-8 md:grid-cols-[2fr_auto] md:items-center md:gap-12">
         <div>
-          <p class="text-xs uppercase tracking-[0.2em] text-(--color-accent) font-medium">
+          <p class="text-xs uppercase tracking-[0.2em] text-(--color-accent-hover) font-medium">
             <span class="eyebrow-line"></span>
             {t('pages.conditions.callToActionLabel')}
           </p>
